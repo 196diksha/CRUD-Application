@@ -1,109 +1,129 @@
 # React CRUD User Management
 
-A simple React + TypeScript CRUD application for managing users with API integration.
+React + TypeScript CRUD application to create, list, update, and delete users via API.
 
 ## Features
 
-- Create, Read, Update, and Delete users
-- Required field enforcement and validation
-  - First Name (required)
-  - Last Name (required)
-  - Phone Number (required, pattern validation)
-  - Email Address (required, format validation)
-- Loading and error states for API calls
-- Schema/config-driven field rendering for easy extensibility
+- Create, Read, Update, Delete (CRUD) users
+- Field validation with required checks and format rules
+- Loading and error handling for async API calls
+- Config-driven form and table fields for easy extensibility
 
 ## Tech Stack
 
 - React 19
 - TypeScript
 - Vite
-- Mock API: `json-server`
+- Mock API support: `json-server`
 
-## Setup
+## Setup Instructions
 
-1. Install dependencies:
+1. Clone repository and open project folder.
+2. Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Run mock API server (Terminal 1):
+3. Create local environment file:
+
+```bash
+cp .env.example .env
+```
+
+If `cp` is not available on your shell, create `.env` manually and copy the value from `.env.example`.
+
+4. Start mock API server (Terminal 1):
 
 ```bash
 npm run api
 ```
 
-3. Run React app (Terminal 2):
+5. Start frontend app (Terminal 2):
 
 ```bash
 npm run dev
 ```
 
-4. Open the app:
+6. Open:
 
-`http://localhost:5173`
+- Frontend: `http://localhost:5173`
+- Mock API: `http://localhost:3001/users`
 
-## API Configuration
+## Environment Variables
 
-By default, the app uses `http://localhost:3001`.
+`VITE_API_BASE_URL` is required for frontend API calls.
 
-To change it, create `.env` from `.env.example` and set:
+- Local default: `http://localhost:3001`
+- Production example: `https://your-api-service.onrender.com`
 
-```bash
-VITE_API_BASE_URL=https://your-api-base-url
-```
+The app calls `${VITE_API_BASE_URL}/users`.
 
-## How to Add New Fields (Extensibility)
+## How To Add New Fields To The Form
 
-All form and table fields are defined in `src/config/userFields.ts`.
+All dynamic field definitions live in `src/config/userFields.ts`.
 
-To add a new field, add one object to `userFields`, for example:
+1. Add a field object to `userFields`.
+2. Optionally add a custom `validator`.
+3. Ensure API data includes the new property.
+
+Example:
 
 ```ts
 {
-  name: 'dateOfBirth',
-  label: 'Date of Birth',
+  name: 'address',
+  label: 'Address',
   type: 'text',
   required: false,
-  placeholder: 'YYYY-MM-DD',
+  placeholder: '221B Baker Street',
 }
 ```
 
-That single change updates:
+This automatically updates:
 
-- Form rendering
-- Validation pipeline
-- Table columns
-- Create/update payload shape
+- User form rendering
+- Validation flow
+- Users table columns
+- Create/Update payload shape
 
-If the field is required or has a custom format, set `required: true` and/or add `validator`.
+## Assumptions And Design Decisions
 
-## Design Decisions / Assumptions
-
-- The API exposes REST endpoints under `/users`
+- Backend follows REST endpoints under `/users`:
   - `GET /users`
   - `POST /users`
   - `PUT /users/:id`
   - `DELETE /users/:id`
-- Form fields are string-based for flexibility and low coupling.
-- Validation is handled on the client and can be expanded per field config.
-- `PUT` is used for updates to keep full-object updates explicit.
+- Field schema is centralized in one config file to minimize changes when extending the model.
+- Form values are stored as strings to keep form logic simple and generic.
+- Validation is client-side and field-driven (`required` + optional per-field validators).
+- Update uses `PUT` for explicit full record replacement.
+
+## Mock API Setup (`json-server`)
+
+This project includes a mock database file: `db.json`.
+
+Run mock API:
+
+```bash
+npm run api
+```
+
+Command executed by script:
+
+```bash
+json-server --watch db.json --port 3001
+```
+
+Notes:
+
+- Endpoint available at `http://localhost:3001/users`
+- In hosted free tiers, data may reset when service restarts/redeploys
 
 ## Build
 
 ```bash
 npm run build
 ```
-
-## Deployment Notes
-
-You can deploy the frontend to Vercel/Netlify/GitHub Pages.
-
-For a deployed backend, either:
-
-- Deploy a real API and set `VITE_API_BASE_URL`, or
-- Deploy `json-server` separately (e.g., Render/Railway) and point the frontend to it.
 
 ## Project Structure
 
