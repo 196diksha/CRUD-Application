@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "firstName": "Ava",
+      "lastName": "Miller",
+      "phoneNumber": "+1 212 555 0198",
+      "emailAddress": "ava.miller@example.com"
+    },
+    {
+      "id": "2",
+      "firstName": "Noah",
+      "lastName": "Brown",
+      "phoneNumber": "+1 646 555 0121",
+      "emailAddress": "noah.brown@example.com"
+    },
+    {
+      "firstName": "Diksha",
+      "lastName": "Bajpai",
+      "phoneNumber": "+91757463",
+      "emailAddress": "bajpaidiksha25@gmail.com",
+      "id": "af90"
+    },
+    {
+      "id": "11fd",
+      "firstName": "sam",
+      "lastName": "dyn",
+      "phoneNumber": "67686328",
+      "emailAddress": "vsvj@gmail.com"
+    },
+    {
+      "id": "cbc0",
+      "firstName": "cdbk",
+      "lastName": "dsnk",
+      "phoneNumber": "5864965252",
+      "emailAddress": "cds@gmail.com"
+    }
+  ]
+}
